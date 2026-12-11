@@ -86,6 +86,11 @@ def main():
     with open("/input/" + names[0], "rb") as f:
         data = list(map(int, f.read().split()))
     n, m, q = data[0], data[1], data[2]
+    if q == 0:
+        os.makedirs("/output", exist_ok=True)
+        out = "/output/" + names[0][:-3] + ".out" if names[0].endswith(".in") else "/output/" + names[0] + ".out"
+        open(out, "w").close()
+        return
     adj = [[] for _ in range(n)]
     radj = [[] for _ in range(n)]
     i = 3
